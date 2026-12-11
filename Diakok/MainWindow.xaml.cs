@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.Encodings.Web;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows;
@@ -42,7 +43,12 @@ namespace Diakok
             Diak uj = new Diak(new Nev(knevTextBox.Text, vnevTextBox.Text), telszamTextBox.Text, emailTextBox.Text, int.Parse(penzTextBox.Text), tTipusComboBox.Text);
             diakok.Add(uj);
             dGrid.Items.Refresh();
-            string fajlba = JsonSerializer.Serialize(diakok);
+            var options = new JsonSerializerOptions
+            {
+                WriteIndented = true,
+                Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping
+            };
+            string fajlba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", fajlba);
         }
     }
