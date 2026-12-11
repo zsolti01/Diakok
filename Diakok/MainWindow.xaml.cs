@@ -38,11 +38,8 @@ namespace Diakok
             dGrid.ItemsSource = diakok;
         }
 
-        private void btn_Click(object sender, RoutedEventArgs e)
+        public void FajlbaIras()
         {
-            Diak uj = new Diak(new Nev(knevTextBox.Text, vnevTextBox.Text), telszamTextBox.Text, emailTextBox.Text, int.Parse(penzTextBox.Text), tTipusComboBox.Text);
-            diakok.Add(uj);
-            dGrid.Items.Refresh();
             var options = new JsonSerializerOptions
             {
                 WriteIndented = true,
@@ -50,6 +47,25 @@ namespace Diakok
             };
             string fajlba = JsonSerializer.Serialize(diakok, options);
             File.WriteAllText("diakok.json", fajlba);
+        }
+
+        private void btn_Click(object sender, RoutedEventArgs e)
+        {
+            Diak uj = new Diak(new Nev(knevTextBox.Text, vnevTextBox.Text), telszamTextBox.Text, emailTextBox.Text, int.Parse(penzTextBox.Text), tTipusComboBox.Text);
+            diakok.Add(uj);
+            dGrid.Items.Refresh();
+            FajlbaIras();
+        }
+
+        private void btnDel_Click(object sender, RoutedEventArgs e)
+        {
+            if (dGrid.SelectedItem is Diak)
+            {
+                var diak = dGrid.SelectedItem as Diak;
+                diakok.Remove(diak);
+                dGrid.Items.Refresh();
+                FajlbaIras();
+            }
         }
     }
 }

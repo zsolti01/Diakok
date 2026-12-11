@@ -29,7 +29,8 @@
                 <ComboBoxItem Content="iphone"/>
                 <ComboBoxItem Content="egyéb"/>
             </ComboBox>
-            <Button x:Name="btn" Content="Hozzáadás" Height="40px" Width="110px" Margin="20" Click="btn_Click"></Button>
+            <Button x:Name="btn" Content="Hozzáadás" Height="30px" Width="110px" Margin="20" Click="btn_Click"></Button>
+            <Button x:Name="btnDel" Content="Törlés" Height="30px" Width="110px" Click="btnDel_Click"/>
         </StackPanel>
     </Grid>
 </Window>
