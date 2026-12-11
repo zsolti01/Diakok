@@ -21,9 +21,12 @@ namespace Diakok
     /// </summary>
     public partial class MainWindow : Window
     {
+        List<Diak> diakok = new List<Diak>();
+
         public MainWindow()
         {
             InitializeComponent();
+            Load();
         }
 
         public void Load()
