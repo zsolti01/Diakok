@@ -75,19 +75,33 @@ namespace Diakok
                 if (dGrid.SelectedItem is Diak)
                 {
                     var d = dGrid.SelectedItem as Diak;
-                    d.név.keresztnév = knevTextBox.Text;
-                    d.név.vezetéknév = vnevTextBox.Text;
-                    d.telefonszám = telszamTextBox.Text;
-                    d.emailcím = emailTextBox.Text;
-                    d.zsebpénz = int.Parse(penzTextBox.Text);
-                    d.telefonTípus = tTipusComboBox.Text;
-                    dGrid.Items.Refresh();
-                    FajlbaIras();
+                    knevTextBox.Text = d.név.keresztnév;
+                    vnevTextBox.Text = d.név.vezetéknév;
+                    telszamTextBox.Text = d.telefonszám;
+                    emailTextBox.Text = d.emailcím;
+                    penzTextBox.Text = "" + d.zsebpénz;
+                    tTipusComboBox.Text = d.telefonTípus;
                 }
             }
             catch (Exception ex)
             {
                 MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btnUpdate_Click(object sender, RoutedEventArgs e)
+        {
+            if (dGrid.SelectedItem is Diak)
+            {
+                var d = dGrid.SelectedItem as Diak;
+                d.név.keresztnév = knevTextBox.Text;
+                d.név.vezetéknév = vnevTextBox.Text;
+                d.telefonszám = telszamTextBox.Text;
+                d.emailcím = emailTextBox.Text;
+                d.zsebpénz = int.Parse(penzTextBox.Text);
+                d.telefonTípus = tTipusComboBox.Text;
+                dGrid.Items.Refresh();
+                FajlbaIras();
             }
         }
     }

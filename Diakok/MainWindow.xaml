@@ -30,7 +30,7 @@
                 <ComboBoxItem Content="egyéb"/>
             </ComboBox>
             <Button x:Name="btn" Content="Hozzáadás" Height="30px" Width="110px" Click="btn_Click"/>
-            <Button x:Name="btnUpdate" Content="Módosítás" Height="30px" Width="110px" Margin="20" />
+            <Button x:Name="btnUpdate" Content="Módosítás" Height="30px" Width="110px" Margin="20" Click="btnUpdate_Click" />
             <Button x:Name="btnDel" Content="Törlés" Height="30px" Width="110px" Click="btnDel_Click"/>
         </StackPanel>
     </Grid>
