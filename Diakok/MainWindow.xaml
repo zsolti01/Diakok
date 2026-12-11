@@ -5,13 +5,13 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Diakok"
         mc:Ignorable="d"
-        Title="Diákok" Height="500" Width="800">
+        Title="Diákok" Height="600" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
-        <DataGrid x:Name="dGrid" Grid.Column="1"/>
+        <DataGrid x:Name="dGrid" Grid.Column="1" SelectionChanged="dGrid_SelectionChanged"/>
         <StackPanel Grid.Column="0">
             <Label x:Name="vnev" Content="Vezetéknév" />
             <TextBox x:Name="vnevTextBox" Text="Nagy" Margin="5 5 5 15" />
@@ -29,7 +29,8 @@
                 <ComboBoxItem Content="iphone"/>
                 <ComboBoxItem Content="egyéb"/>
             </ComboBox>
-            <Button x:Name="btn" Content="Hozzáadás" Height="30px" Width="110px" Margin="20" Click="btn_Click"></Button>
+            <Button x:Name="btn" Content="Hozzáadás" Height="30px" Width="110px" Click="btn_Click"/>
+            <Button x:Name="btnUpdate" Content="Módosítás" Height="30px" Width="110px" Margin="20" />
             <Button x:Name="btnDel" Content="Törlés" Height="30px" Width="110px" Click="btnDel_Click"/>
         </StackPanel>
     </Grid>

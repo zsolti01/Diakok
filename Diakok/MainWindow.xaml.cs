@@ -67,5 +67,26 @@ namespace Diakok
                 FajlbaIras();
             }
         }
+
+        private void dGrid_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            try
+            {
+                if (dGrid.SelectedItem is Diak)
+                {
+                    var d = dGrid.SelectedItem as Diak;
+                    knevTextBox.Text = d.név.keresztnév;
+                    vnevTextBox.Text = d.név.vezetéknév;
+                    telszamTextBox.Text = d.telefonszám;
+                    emailTextBox.Text = d.emailcím;
+                    penzTextBox.Text = "" + d.zsebpénz;
+                    tTipusComboBox.Text = d.telefonTípus;
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }
