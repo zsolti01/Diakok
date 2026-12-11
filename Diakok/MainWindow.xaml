@@ -5,13 +5,31 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Diakok"
         mc:Ignorable="d"
-        Title="Diákok" Height="450" Width="800">
+        Title="Diákok" Height="500" Width="800">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="200"/>
             <ColumnDefinition Width="*"/>
         </Grid.ColumnDefinitions>
         <DataGrid x:Name="dGrid" Grid.Column="1"/>
-
+        <StackPanel Grid.Column="0">
+            <Label x:Name="vnev" Content="Vezetéknév" />
+            <TextBox x:Name="vnevTextBox" Text="Nagy" Margin="5 5 5 15" />
+            <Label x:Name="telszam" Content="Keresztnév" />
+            <TextBox x:Name="telszamTextBox" Text="Tibi" Margin="5 5 5 15" />
+            <Label x:Name="knev" Content="Keresztnév" />
+            <TextBox x:Name="knevTextBox" Text="+36701234567" Margin="5 5 5 15" />
+            <Label x:Name="email" Content="Emailcím" />
+            <TextBox x:Name="emailTextBox" Text="nagytibi@mail.com" Margin="5 5 5 15" />
+            <Label x:Name="penz" Content="Zsebpénz" />
+            <TextBox x:Name="penzTextBox" Text="5000" Margin="5 5 5 15" />
+            <Label x:Name="tTipus" Content="Telefon típusa" />
+            <ComboBox x:Name="tTipusComboBox" Margin="5 5 5 15">
+                <ComboBoxItem Content="android"/>
+                <ComboBoxItem Content="iphone"/>
+                <ComboBoxItem Content="egyéb"/>
+            </ComboBox>
+            <Button x:Name="btn" Content="Hozzáadás" Height="40px" Width="110px" Margin="30" Click="btn_Click"></Button>
+        </StackPanel>
     </Grid>
 </Window>

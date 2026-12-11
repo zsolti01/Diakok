@@ -36,5 +36,10 @@ namespace Diakok
             diakok = JsonSerializer.Deserialize<List<Diak>>(diakokString);
             dGrid.ItemsSource = diakok;
         }
+
+        private void btn_Click(object sender, RoutedEventArgs e)
+        {
+            
+        }
     }
 }
