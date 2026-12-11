@@ -39,7 +39,11 @@ namespace Diakok
 
         private void btn_Click(object sender, RoutedEventArgs e)
         {
-            
+            Diak uj = new Diak(new Nev(knevTextBox.Text, vnevTextBox.Text), telszamTextBox.Text, emailTextBox.Text, int.Parse(penzTextBox.Text), tTipusComboBox.Text);
+            diakok.Add(uj);
+            dGrid.Items.Refresh();
+            string fajlba = JsonSerializer.Serialize(diakok);
+            File.WriteAllText("diakok.json", fajlba);
         }
     }
 }
